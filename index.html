@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubh Nigam — Frontend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #03060f;
+    --surface: #070d1a;
+    --card: #0d1525;
+    --border: #162040;
+    --accent: #4d9fff;
+    --accent2: #a78bfa;
+    --accent3: #38bdf8;
+    --text: #dce8ff;
+    --muted: #5a7aaa;
+    --glow: rgba(77,159,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(77,159,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77,159,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 60px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 120px;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 20px var(--accent);
+  }
+
+  .header-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 7vw, 78px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.2s;
+  }
+
+  .name span {
+    color: var(--accent);
+    text-shadow: 0 0 40px rgba(77,159,255,0.5);
+  }
+
+  .role {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--muted);
+    margin-top: 10px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.35s;
+  }
+
+  .contact-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.4s;
+  }
+
+  .contact-item {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--accent); }
+
+  .contact-item .dot {
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* ─── STATS ROW ─── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 60px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.5s;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .stat-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px var(--glow);
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ─── LAYOUT ─── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .experience-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+    transition: border-color 0.3s;
+  }
+  .experience-item:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 30px var(--glow);
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+
+  .exp-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .exp-date {
+    font-size: 10px;
+    color: var(--accent);
+    background: rgba(77,159,255,0.08);
+    border: 1px solid rgba(77,159,255,0.2);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .exp-company {
+    font-size: 12px;
+    color: var(--accent2);
+    margin-bottom: 14px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .exp-bullets li {
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 14px;
+  }
+
+  .highlight-number {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ─── PROJECTS ─── */
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+    transition: border-color 0.3s;
+  }
+  .project-card:hover {
+    border-color: var(--accent3);
+    box-shadow: 0 4px 30px rgba(255,126,179,0.1);
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .project-date {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .tech-tag {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(91,228,255,0.08);
+    border: 1px solid rgba(91,228,255,0.2);
+    color: var(--accent2);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .project-achievements {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .project-achievements li {
+    font-size: 11px;
+    color: var(--muted);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .project-achievements li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent3);
+    font-size: 10px;
+    top: 1px;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  /* ─── SKILL BARS ─── */
+  .skill-row {
+    margin-bottom: 14px;
+  }
+
+  .skill-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+  }
+
+  .skill-name {
+    font-size: 11px;
+    color: var(--text);
+  }
+
+  .skill-pct {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .skill-track {
+    height: 5px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0;
+    transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 0 10px rgba(77,159,255,0.4);
+  }
+
+  /* ─── YEAR EXPERIENCE RINGS ─── */
+  .year-rings {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .year-ring-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  .ring-svg { transform: rotate(-90deg); }
+
+  .ring-bg { fill: none; stroke: var(--border); stroke-width: 4; }
+  .ring-fill {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 138;
+    stroke-dashoffset: 138;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .ring-unit {
+    font-size: 8px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .ring-info {}
+  .ring-title { font-size: 12px; color: var(--text); font-weight: 500; }
+  .ring-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  /* ─── TOOLS GRID ─── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .tool-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 6px;
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .tool-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(127,255,110,0.05);
+  }
+
+  /* ─── EDUCATION ─── */
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .edu-college { font-size: 11px; color: var(--accent2); margin: 4px 0 2px; }
+  .edu-meta { font-size: 10px; color: var(--muted); }
+
+  .cgpa-bar {
+    margin-top: 10px;
+  }
+
+  /* ─── ACHIEVEMENTS ─── */
+  .achievement-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .achievement-icon {
+    width: 28px; height: 28px;
+    background: rgba(77,159,255,0.1);
+    border: 1px solid rgba(77,159,255,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .achievement-text { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .header { grid-template-columns: 1fr; }
+    .contact-block { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <div class="header-tag">Portfolio · Resume · 2025</div>
+      <div class="name">SHUBH<br><span>NIGAM</span></div>
+      <div class="role">Frontend Developer</div>
+    </div>
+    <div class="contact-block">
+      <a class="contact-item" href="mailto:shubhnigam.2120@gmail.com">
+        <span class="dot"></span> shubhnigam.2120@gmail.com
+      </a>
+      <a class="contact-item" href="tel:08707631939">
+        <span class="dot"></span> 08707631939
+      </a>
+      <a class="contact-item" href="https://linkedin.com/in/shubh-nigam1" target="_blank">
+        <span class="dot"></span> linkedin.com/in/shubh-nigam1
+      </a>
+      <a class="contact-item" href="#">
+        <span class="dot"></span> Kanpur, India
+      </a>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-number" data-count="4">0</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-count="3">0</div>
+      <div class="stat-label">Major Projects</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-count="100">0</div>
+      <div class="stat-label">Bugs Resolved</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-count="95">0</div>
+      <div class="stat-label">Test Coverage %</div>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="two-col">
+
+    <!-- LEFT COLUMN -->
+    <div class="left">
+
+      <!-- EXPERIENCE -->
+      <div class="section-title">Experience</div>
+
+      <div class="experience-item" style="animation-delay:0.1s">
+        <div class="exp-header">
+          <div class="exp-title">Engineer</div>
+          <div class="exp-date">Sep 2023 – Present</div>
+        </div>
+        <div class="exp-company">Nagarro Software Pvt. Ltd</div>
+        <ul class="exp-bullets">
+          <li>Improved frontend architecture by integrating Redux, boosting development efficiency and component communication by <span class="highlight-number">30%</span></li>
+          <li>Maintained <span class="highlight-number">90%+</span> unit test coverage with Jest, significantly reducing production bugs</li>
+          <li>Implemented CI/CD-integrated testing pipelines with DevOps, reducing regression issues by <span class="highlight-number">40%</span></li>
+          <li>Collaborated across design, product & backend teams to deliver scalable frontend features</li>
+        </ul>
+      </div>
+
+      <div class="experience-item" style="animation-delay:0.2s">
+        <div class="exp-header">
+          <div class="exp-title">Associate Engineer</div>
+          <div class="exp-date">Feb 2022 – Jul 2023</div>
+        </div>
+        <div class="exp-company">Nagarro Software Pvt. Ltd</div>
+        <ul class="exp-bullets">
+          <li>Resolved <span class="highlight-number">100+</span> UI/UX issues across devices and browsers, enhancing customer satisfaction</li>
+          <li>Integrated frontend components with backend APIs for smooth real-time interactions</li>
+          <li>Optimized React components to improve rendering performance and reduce re-renders</li>
+          <li>Designed responsive UIs using Material UI, achieving consistent cross-platform performance</li>
+        </ul>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section-title" style="margin-top:36px">Projects</div>
+
+      <div class="project-card" style="animation-delay:0.3s">
+        <div class="project-header">
+          <div class="project-name">Activity Management System</div>
+          <div class="project-date">Feb 2024 – Present</div>
+        </div>
+        <div class="tech-stack">
+          <span class="tech-tag">React.js</span>
+          <span class="tech-tag">Material UI</span>
+          <span class="tech-tag">Redux</span>
+          <span class="tech-tag">Jest</span>
+          <span class="tech-tag">CI/CD</span>
+        </div>
+        <ul class="project-achievements">
+          <li>Architected Redux-based state management, improving release cycle time by <span class="highlight-number">20%</span></li>
+          <li>Authored <span class="highlight-number">100+</span> Jest test cases achieving <span class="highlight-number">95%</span> code coverage</li>
+          <li>Enabled continuous testing by integrating Jest into CI/CD, reducing post-deployment defects</li>
+          <li>Contributed to HLD/LLD system design discussions for scalable architecture</li>
+        </ul>
+      </div>
+
+      <div class="project-card" style="animation-delay:0.4s">
+        <div class="project-header">
+          <div class="project-name">Buddy Max Fashion</div>
+          <div class="project-date">Aug 2023 – Feb 2024</div>
+        </div>
+        <div class="tech-stack">
+          <span class="tech-tag">React.js</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">Material UI</span>
+          <span class="tech-tag">SQL</span>
+        </div>
+        <ul class="project-achievements">
+          <li>Diagnosed and resolved frontend bugs, reducing error logs by <span class="highlight-number">60%</span></li>
+          <li>Led database operations using SQL for client data handling and real-time reporting</li>
+          <li>Delivered scalable features in close collaboration with design, product, and backend teams</li>
+        </ul>
+      </div>
+
+      <div class="project-card" style="animation-delay:0.5s">
+        <div class="project-header">
+          <div class="project-name">Nykaa Vendor Payout</div>
+          <div class="project-date">Nov 2022 – Feb 2023</div>
+        </div>
+        <div class="tech-stack">
+          <span class="tech-tag">React.js</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">HTML</span>
+          <span class="tech-tag">CSS</span>
+          <span class="tech-tag">Material UI</span>
+        </div>
+        <ul class="project-achievements">
+          <li>Built and integrated API endpoints for seamless frontend-backend communication</li>
+          <li>Created mobile-first UI designs, improving user retention across devices by <span class="highlight-number">25%</span></li>
+          <li>Ensured ARIA roles and keyboard navigation accessibility standards throughout</li>
+        </ul>
+      </div>
+
+    </div><!-- /left -->
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="right">
+
+      <!-- YEARS OF EXPERIENCE RINGS -->
+      <div class="sidebar-card" style="animation-delay:0.2s">
+        <div class="section-title">Experience Depth</div>
+        <div class="year-rings">
+          <div class="year-ring-row">
+            <div class="ring-wrap">
+              <svg class="ring-svg" width="56" height="56" viewBox="0 0 56 56">
+                <circle class="ring-bg" cx="28" cy="28" r="22"/>
+                <circle class="ring-fill" cx="28" cy="28" r="22" stroke="#4d9fff"
+                  data-pct="97" style="stroke-dashoffset:138"/>
+              </svg>
+              <div class="ring-label">
+                <div class="ring-num">4+</div>
+                <div class="ring-unit">YRS</div>
+              </div>
+            </div>
+            <div class="ring-info">
+              <div class="ring-title">React.js / Redux</div>
+              <div class="ring-sub">Core expertise · 97%</div>
+            </div>
+          </div>
+
+          <div class="year-ring-row">
+            <div class="ring-wrap">
+              <svg class="ring-svg" width="56" height="56" viewBox="0 0 56 56">
+                <circle class="ring-bg" cx="28" cy="28" r="22"/>
+                <circle class="ring-fill" cx="28" cy="28" r="22" stroke="#5be4ff"
+                  data-pct="96" style="stroke-dashoffset:138"/>
+              </svg>
+              <div class="ring-label">
+                <div class="ring-num">4+</div>
+                <div class="ring-unit">YRS</div>
+              </div>
+            </div>
+            <div class="ring-info">
+              <div class="ring-title">JavaScript / ES6+</div>
+              <div class="ring-sub">Deep proficiency · 96%</div>
+            </div>
+          </div>
+
+          <div class="year-ring-row">
+            <div class="ring-wrap">
+              <svg class="ring-svg" width="56" height="56" viewBox="0 0 56 56">
+                <circle class="ring-bg" cx="28" cy="28" r="22"/>
+                <circle class="ring-fill" cx="28" cy="28" r="22" stroke="#818cf8"
+                  data-pct="95" style="stroke-dashoffset:138"/>
+              </svg>
+              <div class="ring-label">
+                <div class="ring-num">3+</div>
+                <div class="ring-unit">YRS</div>
+              </div>
+            </div>
+            <div class="ring-info">
+              <div class="ring-title">Material UI</div>
+              <div class="ring-sub">Design systems · 95%</div>
+            </div>
+          </div>
+
+          <div class="year-ring-row">
+            <div class="ring-wrap">
+              <svg class="ring-svg" width="56" height="56" viewBox="0 0 56 56">
+                <circle class="ring-bg" cx="28" cy="28" r="22"/>
+                <circle class="ring-fill" cx="28" cy="28" r="22" stroke="#4d9fff"
+                  data-pct="95" style="stroke-dashoffset:138"/>
+              </svg>
+              <div class="ring-label">
+                <div class="ring-num">2+</div>
+                <div class="ring-unit">YRS</div>
+              </div>
+            </div>
+            <div class="ring-info">
+              <div class="ring-title">Jest / Testing</div>
+              <div class="ring-sub">95%+ coverage · 95%</div>
+            </div>
+          </div>
+
+          <div class="year-ring-row">
+            <div class="ring-wrap">
+              <svg class="ring-svg" width="56" height="56" viewBox="0 0 56 56">
+                <circle class="ring-bg" cx="28" cy="28" r="22"/>
+                <circle class="ring-fill" cx="28" cy="28" r="22" stroke="#5be4ff"
+                  data-pct="96" style="stroke-dashoffset:138"/>
+              </svg>
+              <div class="ring-label">
+                <div class="ring-num">3+</div>
+                <div class="ring-unit">YRS</div>
+              </div>
+            </div>
+            <div class="ring-info">
+              <div class="ring-title">HTML / CSS</div>
+              <div class="ring-sub">Responsive UI · 96%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKILL BARS -->
+      <div class="sidebar-card" style="animation-delay:0.3s">
+        <div class="section-title">Skills</div>
+
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">React.js</span><span class="skill-pct">97%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="97"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">JavaScript / TS</span><span class="skill-pct">96%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="96"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">Redux</span><span class="skill-pct">97%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="97"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">Material UI</span><span class="skill-pct">95%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">Jest / Unit Testing</span><span class="skill-pct">96%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="96"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">CI/CD Pipelines</span><span class="skill-pct">95%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">HTML / CSS</span><span class="skill-pct">97%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="97"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">Node.js / Java</span><span class="skill-pct">75%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="75"></div></div>
+        </div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="sidebar-card" style="animation-delay:0.4s">
+        <div class="section-title">Tools & Stack</div>
+        <div class="tools-grid">
+          <div class="tool-chip">React.js</div>
+          <div class="tool-chip">Redux</div>
+          <div class="tool-chip">TypeScript</div>
+          <div class="tool-chip">Material UI</div>
+          <div class="tool-chip">Jest</div>
+          <div class="tool-chip">Azure</div>
+          <div class="tool-chip">Node.js</div>
+          <div class="tool-chip">Spring Boot</div>
+          <div class="tool-chip">SQL</div>
+          <div class="tool-chip">MongoDB</div>
+          <div class="tool-chip">CI/CD</div>
+          <div class="tool-chip">Agile</div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="sidebar-card" style="animation-delay:0.5s">
+        <div class="section-title">Education</div>
+        <div class="edu-card">
+          <div class="edu-degree">B.Tech — Computer Science</div>
+          <div class="edu-college">PSIT College of Engineering</div>
+          <div class="edu-meta">Aug 2018 – Jun 2022 · Kanpur</div>
+          <div class="cgpa-bar">
+            <div class="skill-meta" style="margin-bottom:5px">
+              <span class="skill-name" style="font-size:10px">CGPA</span>
+              <span class="skill-pct" style="font-size:10px">7.9 / 10</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="79"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS -->
+      <div class="sidebar-card" style="animation-delay:0.6s">
+        <div class="section-title">Recognition</div>
+        <div class="achievement-item">
+          <div class="achievement-icon">🏆</div>
+          <div class="achievement-text">Nagarro Cheerboard — Outstanding Performance Award</div>
+        </div>
+        <div class="achievement-item">
+          <div class="achievement-icon">⭐</div>
+          <div class="achievement-text">Extraordinary Rating in Manager Feedback Reviews</div>
+        </div>
+      </div>
+
+    </div><!-- /right -->
+  </div><!-- /two-col -->
+</div><!-- /container -->
+
+<script>
+  // ─── Counter animation
+  function animateCount(el) {
+    const target = parseInt(el.dataset.count);
+    const suffix = el.dataset.count >= 95 ? '%' : '+';
+    const duration = 1500;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current) + (target >= 4 && target <= 10 ? '+' : target >= 95 ? '%' : '+');
+      if (current >= target) clearInterval(timer);
+    }, 16);
+  }
+
+  // ─── Ring animation
+  function animateRing(circle) {
+    const pct = parseInt(circle.dataset.pct);
+    const circumference = 2 * Math.PI * 22; // r=22
+    const offset = circumference * (1 - pct / 100);
+    circle.style.strokeDashoffset = offset;
+  }
+
+  // ─── Skill bars
+  function animateBar(fill) {
+    fill.style.width = fill.dataset.width + '%';
+  }
+
+  // ─── Intersection Observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        if (el.dataset.count) animateCount(el);
+        if (el.classList.contains('ring-fill')) animateRing(el);
+        if (el.classList.contains('skill-fill')) animateBar(el);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  // Observe all animated elements
+  document.querySelectorAll('[data-count], .ring-fill, .skill-fill').forEach(el => observer.observe(el));
+
+  // ─── Trigger stats immediately (above fold)
+  setTimeout(() => {
+    document.querySelectorAll('[data-count]').forEach(animateCount);
+  }, 600);
+
+  // ─── Trigger bars after page settles
+  setTimeout(() => {
+    document.querySelectorAll('.skill-fill').forEach(animateBar);
+    document.querySelectorAll('.ring-fill').forEach(animateRing);
+  }, 800);
+</script>
+</body>
+</html>
